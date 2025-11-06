@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aman Thakur – Web Developer</title>
+  <meta name="description" content="Portfolio of Aman Thakur – Web Developer. Projects: Pizza Inventory, Movie Shelf, ATM Machine." />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* === Base styles start here === */
+    :root {
+      --bg: #0b0f17;
+      --panel: #111827;
+      --soft: #111827;
+      --card: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --brand: #22d3ee;
+      --brand-2: #8b5cf6;
+      --accent: #10b981;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --border: rgba(255,255,255,.08);
+      --ring: 0 0 0 4px rgba(34,211,238,.18);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f7f7fb;
+      --panel: #ffffff;
+      --soft: #ffffff;
+      --card: #ffffff;
+      --text: #0d1321;
+      --muted: #546174;
+      --brand: #0ea5e9;
+      --brand-2: #8b5cf6;
+      --accent: #059669;
+      --shadow: 0 10px 28px rgba(0,0,0,.12);
+      --border: rgba(0,0,0,.08);
+      --ring: 0 0 0 4px rgba(14,165,233,.18);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(1200px 600px at 15% -10%, var(--brand, #22d3ee) 10%, transparent 60%),
+        linear-gradient(180deg,var(--bg),var(--bg));
+      color: var(--text);
+      font-family: Inter, system-ui, Roboto, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    .container { max-width: 1100px; margin-inline: auto; padding-inline: 1rem; }
+
+    section {
+      padding: 80px 0;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .fade-in.show {
+      opacity: 1;
+      transform: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 15, 23, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+
+    .logo span {
+      background: linear-gradient(90deg, var(--brand), var(--brand-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    nav a {
+      color: var(--muted);
+      margin-left: 1rem;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a.active,
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--card) 85%, transparent);
+      cursor: pointer;
+    }
+
+    .theme-toggle .dot {
+      width: 10px;
+      height: 10px;
+      margin-right: 8px;
+      border-radius: 100%;
+      background: linear-gradient(90deg, var(--brand), var(--brand-2));
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .portrait {
+      min-height: 320px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg,color-mix(in srgb,var(--brand) 18%, transparent),color-mix(in srgb,var(--brand-2) 18%, transparent));
+      border: 2px dashed var(--border);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .portrait::before {
+      content: "Add your image here (1200×1600)";
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-title .bar {
+      width: 36px;
+      height: 4px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, var(--brand), var(--brand-2));
+      transition: width 0.3s ease;
+    }
+
+    section:hover .section-title .bar {
+      width: 60px;
+    }
+
+    .card, .edu-box, .project, .message-box {
+      border-radius: var(--radius);
+      background: var(--card);
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .card:hover,
+    .edu-box:hover,
+    .project:hover,
+    .message-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+    }
+
+    .edu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .pill {
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--card) 85%, transparent);
+      font-weight: 500;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill i {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(90deg, var(--brand), var(--brand-2));
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .thumb {
+      position: relative;
+      height: 170px;
+      overflow: hidden;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.05);
+      display: grid;
+      place-items: center;
+      border: 1px dashed var(--border);
+      margin-bottom: 10px;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .4s ease;
+    }
+
+    .project:hover .thumb img {
+      transform: scale(1.05);
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--card) 85%, transparent);
+      border: 1px solid var(--border);
+    }
+
+    .message-box input,
+    .message-box textarea,
+    .message-box select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--panel) 80%, transparent);
+      border: 1px solid var(--border);
+      color: var(--text);
+      resize: vertical;
+      font-size: 1rem;
+    }
+
+    footer {
+      padding: 40px 0;
+      text-align: center;
+      border-top: 1px solid var(--border);
+      margin-top: 60px;
+    }
+
+    footer small {
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo">Aman <span>Thakur</span></div>
+      <nav>
+        <a href="#home" class="active">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle">
+        <span class="dot"></span><span id="themeLabel">Dark</span>/<span id="themeLabelAlt">Light</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="container hero">
+      <div>
+        <h1 class="fade-in">Hi, I'm Aman Thakur — <span style="background:linear-gradient(90deg,var(--brand),var(--brand-2));-webkit-background-clip:text;color:transparent">Web Developer</span></h1>
+        <p class="fade-in" style="margin-top: 10px;">Passionate web developer crafting reliable, accessible apps & APIs with modern tech.</p>
+        <div class="fade-in" style="margin-top: 1.5rem;">
+          <a class="btn primary" href="#projects">See Projects</a>
+          <a class="btn" href="#contact">Contact Me</a>
+        </div>
+      </div>
+      <div class="portrait fade-in"></div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="container">
+      <h2 class="section-title"><span class="bar"></span>About</h2>
+      <div class="card fade-in">
+        <p>I'm a full-stack developer with a passion for responsive design and efficient code. I enjoy solving problems and learning new technologies.</p>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="container">
+      <h2 class="section-title"><span class="bar"></span>Education</h2>
+      <div class="edu-list">
+        <div class="edu-box fade-in">
+          <div class="thumb">
+            <img src="assets/lpu.jpg" alt="LPU" />
+          </div>
+          <h3>MCA - Lovely Professional University</h3>
+          <p>Currently pursuing, Punjab, India</p>
+        </div>
+
+        <div class="edu-box fade-in">
+          <div class="thumb">
+            <img src="assets/markham.jpg" alt="Markham College" />
+          </div>
+          <h3>BCA - Markham College (VBU)</h3>
+          <p>Completed, Jharkhand, India</p>
+        </div>
+
+        <div class="edu-box fade-in">
+          <div class="thumb">
+            <img src="assets/annada.jpg" alt="Annada College" />
+          </div>
+          <h3>12th - Annada College, Hazaribagh</h3>
+          <p>Completed, Jharkhand, India</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="container">
+      <h2 class="section-title"><span class="bar"></span>Skills</h2>
+      <div class="card fade-in">
+        <h3>Frontend</h3>
+        <div class="skills-grid">
+          <div class="pill"><i></i> HTML</div>
+          <div class="pill"><i></i> CSS</div>
+          <div class="pill"><i></i> JavaScript</div>
+          <div class="pill"><i></i> React</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="container">
+      <h2 class="section-title"><span class="bar"></span>Projects</h2>
+      <div class="projects">
+        <div class="project fade-in">
+          <div class="thumb"><img src="assets/pizza.jpg" alt="Pizza Inventory" /></div>
+          <h3>Pizza Inventory</h3>
+          <div class="badges">
+            <span class="badge">React</span>
+            <span class="badge">Node.js</span>
+            <span class="badge">MongoDB</span>
+          </div>
+          <p>Inventory app with stock alerts, CRUD & reporting dashboard.</p>
+        </div>
+
+        <div class="project fade-in">
+          <div class="thumb"><img src="assets/movieshelf.jpg" alt="Movie Shelf" /></div>
+          <h3>Movie Shelf</h3>
+          <div class="badges">
+            <span class="badge">React</span>
+            <span class="badge">TMDB API</span>
+            <span class="badge">Responsive UI</span>
+          </div>
+          <p>Favorite movie manager with search and filter.</p>
+        </div>
+
+        <div class="project fade-in">
+          <div class="thumb"><img src="assets/atm.jpg" alt="ATM App" /></div>
+          <h3>ATM Machine</h3>
+          <div class="badges">
+            <span class="badge">C#</span>
+            <span class="badge">Login</span>
+            <span class="badge">Logs</span>
+          </div>
+          <p>ATM logic app with PIN auth, balance check, transactions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="container">
+      <h2 class="section-title"><span class="bar"></span>Contact</h2>
+      <div class="card fade-in message-box">
+        <form>
+          <label>Name</label>
+          <input type="text" placeholder="Your name"/>
+          <label>Email</label>
+          <input type="email" placeholder="you@example.com"/>
+          <label>Message</label>
+          <textarea rows="5" placeholder="Your message..."></textarea>
+          <div style="margin-top:1rem;">
+            <button class="btn primary" type="submit">Send Message</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <small>© <span id="year"></span> Aman Thakur. Built with ❤️ in HTML, CSS, JS.</small>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Reveal fade-ins
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+
+    themeToggle.addEventListener('click', () => {
+      const oldTheme = root.getAttribute('data-theme');
+      const newTheme = oldTheme === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    });
+
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+      root.setAttribute('data-theme', savedTheme);
+    }
+  </script>
+</body>
+</html>
